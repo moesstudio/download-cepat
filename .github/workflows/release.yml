@@ -16,10 +16,13 @@ jobs:
         include:
           - platform: 'macos-latest'
             name: 'macOS'
+            args: '--target universal-apple-darwin'
           - platform: 'windows-latest'
             name: 'Windows'
+            args: ''
           - platform: 'ubuntu-22.04'
             name: 'Linux'
+            args: ''
 
     runs-on: ${{ matrix.platform }}
     steps:
@@ -51,6 +54,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
+          args: ${{ matrix.args }}
           tagName: ${{ github.ref_name || 'v__VERSION__' }}
           releaseName: 'Download Cepat v__VERSION__'
           releaseBody: |
@@ -59,7 +63,7 @@ jobs:
             Multi-connection high-speed download manager desktop release for macOS, Windows, and Linux — lengkap dengan fitur **In-App Auto-Update** terverifikasi SHA-256 dan perbaikan lintas platform Windows & Linux.
 
             #### 📦 Paket Installer Tersedia:
-            - **macOS**: `Download.Cepat___VERSION___aarch64.dmg` & `.app.tar.gz` (In-App Auto-Update)
+            - **macOS**: `Download.Cepat___VERSION___universal.dmg` (Universal: Apple Silicon M1–M4 & Intel x86_64) & `.app.tar.gz` (In-App Auto-Update)
             - **Windows**: `Download.Cepat___VERSION___x64-setup.exe` (NSIS Installer) & `.msi`
             - **Linux**: `Download.Cepat___VERSION___amd64.AppImage`, `.deb` & `.rpm`
             - **Android (8.0+)**: `Download.Cepat___VERSION___arm64-v8a.apk` & `Download.Cepat___VERSION___universal.apk` (In-App APK Auto-Update)
